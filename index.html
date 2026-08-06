@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盧佳玲 | 善謀管理顧問 - ISO 9001:2026 轉型與 AI 賦能專家</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#007CC8',
+                            purple: '#7A3EC8',
+                            mint: '#00B4B0',
+                            dark: '#425466',
+                            slate: '#475569',
+                            accent: '#FF9E1B',
+                            lightBg: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 背景網格線 */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+        }
+
+        /* 玻璃擬態效果 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.05);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(124, 58, 237, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.12), 0 0 15px rgba(16, 185, 129, 0.15);
+            transform: translateY(-4px);
+        }
+
+        /* 打字機光標動畫 */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: #2563eb;
+            font-weight: 300;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 漸層文字 */
+        .text-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 特效互動按鈕 */
+        .interactive-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .interactive-btn::before {
+            content: '';
+            position: absolute;
+            top: -1.5px; right: -1.5px; bottom: -1.5px; left: -1.5px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: inherit;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-btn:hover {
+            background: #10b981;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .interactive-btn:hover::before {
+            opacity: 0;
+        }
+
+        .interactive-btn .status-text {
+            display: none;
+        }
+
+        .interactive-btn:hover .default-text {
+            display: none;
+        }
+
+        .interactive-btn:hover .status-text {
+            display: inline-block;
+        }
+
+        /* 柔和微光流動感 */
+        @keyframes ambientGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.08); }
+        }
+
+        .animate-ambient {
+            animation: ambientGlow 8s ease-in-out infinite;
+        }
+
+        /* 平滑過渡 */
+        * {
+            transition-property: color, background-color, border-color, shadow, transform;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 200ms;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-brand-dark font-sans antialiased selection:bg-brand-blue selection:text-white relative overflow-x-hidden">
+
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-white/80 border-b border-slate-200/60" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo區塊 -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-blue to-brand-purple flex items-center justify-center text-white font-bold text-xl shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                    善
+                </div>
+                <div>
+                    <span class="font-bold text-lg text-slate-900 tracking-tight block leading-tight">善謀管理顧問</span>
+                    <span class="text-xs text-brand-blue font-medium tracking-wide block">盧佳玲 | AI x ISO 轉型專家</span>
+                </div>
+            </a>
+
+            <!-- 桌機版選單 -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-brand-blue transition-colors">關於我</a>
+                <a href="#solutions" class="hover:text-brand-blue transition-colors">AI x ISO 解決方案</a>
+                <a href="#portfolio" class="hover:text-brand-blue transition-colors">代表案例</a>
+                <a href="#insights" class="hover:text-brand-blue transition-colors">專業觀點</a>
+            </nav>
+
+            <!-- 右側預約按鈕 -->
+            <div class="hidden md:block">
+                <a href="https://calendar.app.google/ZFRgKwUFiGnEVLhFA" target="_blank" rel="noopener noreferrer" 
+                   class="interactive-btn px-5 py-2.5 rounded-full text-sm font-semibold text-brand-dark inline-flex items-center justify-center">
+                    <span class="default-text flex items-center gap-2">
+                        <i class="fa-regular font-normal fa-calendar-check text-brand-blue"></i>
+                        預約專家諮詢
+                    </span>
+                    <span class="status-text flex items-center gap-2">
+                        <i class="fa-solid fa-circle text-xs text-white animate-pulse"></i>
+                        Status: Ready to Connect
+                    </span>
+                </a>
+            </div>
+
+            <!-- 手機版漢堡按鈕 -->
+            <button id="menuBtn" class="md:hidden text-slate-700 hover:text-brand-blue focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200 px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col space-y-4 text-base font-medium text-slate-700">
+                <a href="#about" class="mobile-link hover:text-brand-blue py-2">關於我</a>
+                <a href="#solutions" class="mobile-link hover:text-brand-blue py-2">AI x ISO 解決方案</a>
+                <a href="#portfolio" class="mobile-link hover:text-brand-blue py-2">代表案例</a>
+                <a href="#insights" class="mobile-link hover:text-brand-blue py-2">專業觀點</a>
+                <div class="pt-4 border-t border-slate-100">
+                    <a href="https://calendar.app.google/ZFRgKwUFiGnEVLhFA" target="_blank" rel="noopener noreferrer" 
+                       class="w-full text-center block py-3 bg-gradient-to-r from-brand-blue to-brand-purple text-white rounded-xl font-medium shadow-md">
+                        <i class="fa-regular fa-calendar-check mr-2"></i>立即預約 1對1 諮詢
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-tech-grid">
+        <!-- Canvas 動態粒子點陣背景 -->
+        <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+        
+        <!-- 背景柔和光暈 (Soft Ambient Glows) -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-brand-blue/30 to-brand-purple/30 rounded-full filter blur-[100px] pointer-events-none animate-ambient z-0"></div>
+        <div class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-brand-mint/20 rounded-full filter blur-[80px] pointer-events-none z-0"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <!-- 標籤小徽章 -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-brand-blue/20 shadow-sm text-xs md:text-sm font-semibold text-brand-blue mb-8 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-brand-mint animate-ping"></span>
+                <span>ISO 9001:2026 轉版預備 × 前沿 AI 自動化賦能</span>
+            </div>
+
+            <!-- 主標題 (打字機效果標題) -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight md:leading-tight mb-8 min-h-[100px] md:min-h-[140px] flex items-center justify-center">
+                <span id="typewriterText" class="typing-cursor text-gradient"></span>
+            </h1>
+
+            <!-- 副標題 -->
+            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto font-normal leading-relaxed mb-10">
+                融合 <span class="font-semibold text-slate-800">ISO 9001:2026</span> 最新管理體系與 <span class="font-semibold text-slate-800">LLM AI 技術</span>，打破傳統複雜文書負擔，協助企業建構具備自驅力、高效率且永續升級的智慧營運架構。
+            </p>
+
+            <!-- 行動呼籲按鈕組 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="https://calendar.app.google/ZFRgKwUFiGnEVLhFA" target="_blank" rel="noopener noreferrer" 
+                   class="interactive-btn w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-slate-900 shadow-lg shadow-blue-500/10 min-w-[220px]">
+                    <span class="default-text flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rocket text-brand-blue"></i>
+                        立即預約 AI 轉型諮詢
+                    </span>
+                    <span class="status-text flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle text-xs text-white animate-pulse"></i>
+                        Status: Ready to Connect
+                    </span>
+                </a>
+                
+                <a href="#solutions" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-slate-700 bg-white/80 hover:bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 backdrop-blur-md">
+                    <span>探索解決方案</span>
+                    <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                </a>
+            </div>
+
+            <!-- 關鍵指標數位跑馬卡片 -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+                <div class="p-4 rounded-2xl bg-white/60 border border-slate-200/60 backdrop-blur-sm">
+                    <div class="text-2xl md:text-3xl font-black text-brand-blue">3 Years+</div>
+                    <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">公部門計畫與輔導經理</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/60 border border-slate-200/60 backdrop-blur-sm">
+                    <div class="text-2xl md:text-3xl font-black text-brand-purple">100%</div>
+                    <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">客製化 AI SOP Chatbot</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/60 border border-slate-200/60 backdrop-blur-sm">
+                    <div class="text-2xl md:text-3xl font-black text-brand-blue">10+ 產業</div>
+                    <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">跨界授課與專案經驗</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/60 border border-slate-200/60 backdrop-blur-sm">
+                    <div class="text-2xl md:text-3xl font-black text-brand-mint">無紙化</div>
+                    <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">工作流程自動化導入</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="py-20 relative bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-blue mb-2">About Expert</h2>
+                <p class="text-3xl md:text-4xl font-extrabold text-slate-900">品牌專業定位與核心競爭力</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 主人物卡片區塊 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <!-- 左側人物介紹 -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative z-10 rounded-3xl p-8 bg-gradient-to-b from-slate-50 to-blue-50/30 border border-slate-200 shadow-xl overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/10 rounded-full blur-2xl"></div>
+                        
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-brand-blue to-brand-purple flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-lg shadow-brand-blue/20">
+                            盧
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-1">盧佳玲</h3>
+                        <p class="text-brand-blue font-semibold text-sm mb-4">善謀管理顧問股份有限公司 專案經理</p>
+                        
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            具備 3 年以上顧問輔導經理與公部门計畫撰寫實務經驗，辦理產業人才投資計畫課程，長期致力於培育職場在職人士成長。專精將 ISO 管理標準與 Python、LLM 及 GCP 等前沿 AI 技術做深度對接。
+                        </p>
+
+                        <div class="space-y-3 pt-4 border-t border-slate-200/80">
+                            <div class="flex items-center gap-3 text-xs font-medium text-slate-700">
+                                <i class="fa-solid fa-circle-check text-brand-mint text-sm"></i>
+                                <span>ISO 9001 轉型顧問 / AI 智慧賦能</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs font-medium text-slate-700">
+                                <i class="fa-solid fa-circle-check text-brand-mint text-sm"></i>
+                                <span>公部門大型專案與計畫書撰寫專家</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs font-medium text-slate-700">
+                                <i class="fa-solid fa-circle-check text-brand-mint text-sm"></i>
+                                <span>產業人才投資計畫專任講師</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側三大優勢卡片 -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- 卡片 1: 服務誰 -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue text-xl flex-shrink-0">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 mb-2">服務對象｜目標受眾類型</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    涵蓋<span class="font-semibold text-slate-800">金融業、製造業、化工業、出版業、高教與文教產業</span>；同時服務希望全面提升 AI 應用力、資料分析力與行銷決策力的企業團隊、創業者與個人品牌經營者。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片 2: 解決什麼問題 -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center text-brand-purple text-xl flex-shrink-0">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 mb-2">解決痛點｜企業的核心難題</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    直擊「<span class="font-semibold text-slate-800">有資料卻不會用、有工具卻無法落地、有 AI 卻不知如何創造效益</span>」的沉痾。打破傳統 ISO 等於增加文書負擔的迷思，從流程優化真正把 AI 導入決策現場。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片 3: 為什麼選我 -->
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-mint/10 flex items-center justify-center text-brand-mint text-xl flex-shrink-0">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 mb-2">競爭優勢｜懂技術更懂商業成果</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    善謀管理顧問不只講理論，更能將技術轉化為商業成果。用「<span class="font-semibold text-slate-800">企業聽得懂、團隊學得會、現場用得上</span>」的方式，建立企業可持續的數據競爭力。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 權威背書 Logo牆與授課經歷 -->
+            <div class="mt-16 pt-12 border-t border-slate-100 text-center">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-8">曾授課與合作輔導之權威機構與企業</p>
+                <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8 opacity-80">
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">中華電信</span>
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">長榮航空</span>
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">資訊工業策進會 (資策會)</span>
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">工業技術研究院 (工研院)</span>
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">證券暨期貨市場發展基金會</span>
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">國立臺灣科技大學</span>
+                    <span class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs md:text-sm font-semibold">臺北市立大學</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="solutions" class="py-20 relative bg-slate-50/50 bg-tech-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-blue mb-2">Our Solutions</h2>
+                <p class="text-3xl md:text-4xl font-extrabold text-slate-900">AI x ISO 智慧賦能解決方案</p>
+                <p class="text-slate-600 text-sm md:text-base max-w-2xl mx-auto mt-3">
+                    打破「推行 ISO 等於增加紙本負擔」的迷思，打造具備自驅力與數據導向的管理體系
+                </p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 四大服務卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- 解決方案 1 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-brand-blue/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-blue/20">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">ISO 9001:2026 體系智慧升級輔導</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        量身打造符合最新標準的 ISO 內部品質手冊、程序書與體系文件。協助企業建構流暢且完全合規的運作機制，確保高效高分通過認證並保持持續有效性。
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> 體系文件數位輕量化重構</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> 符合 2026 最新版 ISO 標準思維</li>
+                    </ul>
+                </div>
+
+                <!-- 解決方案 2 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-brand-purple/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-purple text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-purple/20">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">客製化 ISO Chatbot 企業知識庫</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        運用 LLM 技術打造企業專屬的管理知識庫與 AI 助手。員工可隨時透過對話介面精準查詢標準 SOP，徹底降低跨部門溝通與新人培訓成本。
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-purple"></i> 內部私有化知識庫精準對答</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-purple"></i> 降低稽核準備與人為遺漏風險</li>
+                    </ul>
+                </div>
+
+                <!-- 解決方案 3 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-brand-mint/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-mint text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-mint/20">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">工作流程自動化 (Workflow Automation)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        結合 Python 與雲端工具優化表單審核與數據自動收集。簡化繁瑣的日常維護作業，落實真正的無紙化與高靈敏度管理。
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint"></i> 跨系統表單串接與數據自動化</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint"></i> 即時視覺化數據監控儀表板</li>
+                    </ul>
+                </div>
+
+                <!-- 解決方案 4 -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-blue-500/5 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-blue to-brand-purple text-white flex items-center justify-center text-2xl mb-6 shadow-md">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">企業內部 ISO x AI 實戰教育訓練</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        客製化培訓方案，深植品質文化與風險思維。培育企業內部稽核人員與數據分析人才，讓團隊具備自主升級的敏捷應變力。
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-500 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> 產投計畫與企業內訓客製編排</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> 理論與 Prompt/工具實作並重</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 relative bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-blue mb-2">Proven Track Record</h2>
+                <p class="text-3xl md:text-4xl font-extrabold text-slate-900">代表案例與實績展現</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-blue to-brand-purple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 案例 Dashboard 卡片風格 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- 案例 1 -->
+                <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 flex flex-col justify-between hover:border-brand-blue transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-blue/10 text-brand-blue">製造業轉型</span>
+                            <span class="text-xs text-slate-400">2025 - 2026</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3">傳統化學製造業 ISO 數據化升級</h4>
+                        <p class="text-slate-600 text-sm mb-6">導入 AI 條碼感測與表單自動化，將品質紀錄流程數位化，減少傳統紙本表單維護人力。</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="text-2xl font-black text-brand-blue mb-1">-65%</div>
+                        <div class="text-xs text-slate-500">稽核準備時間與工時降低</div>
+                    </div>
+                </div>
+
+                <!-- 案例 2 -->
+                <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 flex flex-col justify-between hover:border-brand-purple transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-purple/10 text-brand-purple">金融與出版</span>
+                            <span class="text-xs text-slate-400">專案輔導</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3">內部管理 AI Chatbot 部署</h4>
+                        <p class="text-slate-600 text-sm mb-6">整合數百份法規與 ISO 程序書，建置企業內部 LLM 問答系統，實現資深員工經驗傳承。</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="text-2xl font-black text-brand-purple mb-1">98%</div>
+                        <div class="text-xs text-slate-500">SOP 查詢精準度與即時性</div>
+                    </div>
+                </div>
+
+                <!-- 案例 3 -->
+                <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 flex flex-col justify-between hover:border-brand-mint transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-mint/10 text-brand-mint">公部門與高教</span>
+                            <span class="text-xs text-slate-400">人才培訓</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-3">產業人才投資計畫與 AI 數據實戰</h4>
+                        <p class="text-slate-600 text-sm mb-6">為資策會、工研院及多間大專院校講授行銷資料科學與 Python/AI 工具，賦能數百位在職人士。</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="text-2xl font-black text-brand-mint mb-1">4.9 / 5.0</div>
+                        <div class="text-xs text-slate-500">學員課後滿意度極高評價</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="insights" class="py-20 relative bg-slate-50/60 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-blue mb-2">Technical Blog</h2>
+                    <p class="text-3xl font-extrabold text-slate-900">最新 AI x 管理觀點</p>
+                </div>
+                <p class="text-slate-500 text-sm mt-2 md:mt-0">分享 ISO 最新趨勢與生成式 AI 在企業落地的方法論</p>
+            </div>
+
+            <!-- 文章卡片列表 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- 文章 1 -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="text-xs text-brand-blue font-semibold mb-2">ISO 觀點 • 2026 趨勢</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3 hover:text-brand-blue cursor-pointer">
+                            ISO 9001:2026 轉版前瞻：企業如何善用 AI 自動化超前部署？
+                        </h3>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                            面對新版標準對風險管理與持續改善更高的要求，傳統人工整理文件已顯得笨重。本文拆解結合 AI 的四大實踐策略...
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between text-xs text-slate-400 border-t border-slate-100/60">
+                        <span>閱讀時間 5 分鐘</span>
+                        <span class="text-brand-blue font-semibold flex items-center gap-1">閱讀更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </div>
+                </article>
+
+                <!-- 文章 2 -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="text-xs text-brand-purple font-semibold mb-2">AI 落地 • SOP 客製化</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3 hover:text-brand-purple cursor-pointer">
+                            打造企業專屬 ISO Chatbot：從 RAG 技術到 SOP 現場檢索
+                        </h3>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                            為什麼通用型 ChatGPT 無法直接用於內部稽核？了解如何透過私有知識庫連結，打造高精準度的品質管理助手...
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between text-xs text-slate-400 border-t border-slate-100/60">
+                        <span>閱讀時間 8 分鐘</span>
+                        <span class="text-brand-purple font-semibold flex items-center gap-1">閱讀更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </div>
+                </article>
+
+                <!-- 文章 3 -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="text-xs text-brand-mint font-semibold mb-2">數據決策 • 組織賦能</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3 hover:text-brand-mint cursor-pointer">
+                            有資料卻不會用？談職場工作者如何建立 Python x AI 數據力
+                        </h3>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                            從中華電信與高教教學現場發現的實用經驗，拆解非資訊背景人員如何迅速掌握 AI 工具進行市場與營運分析...
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between text-xs text-slate-400 border-t border-slate-100/60">
+                        <span>閱讀時間 6 分鐘</span>
+                        <span class="text-brand-mint font-semibold flex items-center gap-1">閱讀更多 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 relative bg-gradient-to-b from-white to-blue-50/50 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div class="glass-card rounded-3xl p-10 md:p-16 border-brand-blue/20 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-60 h-60 bg-brand-blue/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -right-24 w-60 h-60 bg-brand-purple/10 rounded-full blur-3xl"></div>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
+                    準備好為您的企業注入 AI 智慧管理動能了嗎？
+                </h2>
+                <p class="text-slate-600 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                    不論是 ISO 9001 轉版升級、客製化 AI Chatbot 知識庫開發，或是內部人才培訓，立即預約 1 對 1 專家諮詢，為您打造可落地的轉型藍圖。
+                </p>
+
+                <div class="grid gap-4 md:grid-cols-3 mb-10">
+                    <a href="https://courses.taiwanmds.com/product/information?p=02c0c7b9ec7b11f0b3480242ac110002" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:-translate-y-1 transition-transform duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase text-slate-400">核心產品</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">ISO 9001:2026 體系智慧升級輔導</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">量身打造符合最新標準的 ISO 內部品質手冊、程序書與體系文件。協助企業建構流暢且完全合規的運作機制，確保高效高分通過認證並保持持續有效性。</p>
+                    </a>
+
+                    <a href="https://judgai.com/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:-translate-y-1 transition-transform duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-mint text-white flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase text-slate-400">核心產品</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">工作流程自動化 (Workflow Automation)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">結合 Python 與雲端工具優化表單審核與數據自動收集。簡化繁瑣的日常維護作業，落實真正的無紙化與高靈敏度管理。</p>
+                    </a>
+
+                    <a href="https://judgai.com/saymind" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:-translate-y-1 transition-transform duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-purple text-white flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase text-slate-400">核心產品</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">企業內部 ISO x AI 實戰教育訓練</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">客製化培訓方案，深植品質文化與風險思維。培育企業內部稽核人員與數據分析人才，讓團隊具備自主升級的敏捷應變力。</p>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 border border-slate-200 bg-white/95 mb-10">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-3">聯絡我</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed max-w-2xl">透過 LINE、Facebook、LinkedIn、GitHub 或直接填寫需求表單，我將提供最適合的 ISO 與 AI 協作方案。</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-lg text-slate-700">
+                            <a href="https://aistudy.pse.is/linemdsgroup" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-green-600 text-white hover:bg-green-700 transition-colors">
+                                <i class="fa-brands fa-line"></i>
+                                LINE
+                            </a>
+                            <a href="https://www.facebook.com/MarketingDataScienceTMR/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-blue-700 text-white hover:bg-blue-800 transition-colors">
+                                <i class="fa-brands fa-facebook-f"></i>
+                                Facebook
+                            </a>
+                            <a href="https://www.linkedin.com/in/howardzhong/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-800 text-white hover:bg-slate-900 transition-colors">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                                LinkedIn
+                            </a>
+                            <a href="https://github.com/HowardNTUST" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+                                <i class="fa-brands fa-github"></i>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 border-t border-slate-200 pt-6">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                            <div>
+                                <p class="text-sm font-semibold text-slate-900 mb-2">填寫需求表單</p>
+                                <p class="text-slate-600 text-sm leading-relaxed">立即描述您的專案需求、期程與期待成果，我會盡快回覆並提供定制化建議。</p>
+                            </div>
+                            <a href="https://forms.gle/BHcjeqrkDLvsmgmB6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 hover:bg-brand-mint transition-colors">
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                前往填寫需求表單
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 核心諮詢按鈕 -->
+                <div class="inline-block">
+                    <a href="https://calendar.app.google/ZFRgKwUFiGnEVLhFA" target="_blank" rel="noopener noreferrer" 
+                       class="interactive-btn px-10 py-5 rounded-2xl text-lg font-bold text-slate-900 shadow-xl shadow-brand-mint/10 inline-flex items-center gap-3">
+                        <span class="default-text flex items-center gap-3">
+                            <i class="fa-regular fa-calendar-check text-brand-blue text-xl"></i>
+                            預約 1 對 1 專家諮詢行事曆
+                        </span>
+                        <span class="status-text flex items-center gap-3">
+                            <i class="fa-solid fa-circle text-xs text-white animate-pulse"></i>
+                            Status: Ready to Connect
+                        </span>
+                    </a>
+                </div>
+
+                <div class="mt-8 flex items-center justify-center gap-6 text-xs text-slate-500">
+                    <span><i class="fa-solid fa-shield-halved text-brand-blue mr-1"></i> 善謀管理顧問專業保密承諾</span>
+                    <span><i class="fa-solid fa-clock text-brand-blue mr-1"></i> 線上即時排程</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-blue to-brand-purple flex items-center justify-center text-white font-bold text-sm">
+                            善
+                        </div>
+                        <span class="font-bold text-base text-white">善謀管理顧問股份有限公司</span>
+                    </div>
+                    <p class="text-xs text-slate-400">盧佳玲 | ISO 轉型顧問 × AI 賦能專家</p>
+                </div>
+
+                <div class="text-xs text-slate-400 text-center md:text-right space-y-1">
+                    <p>© 2026 善謀管理顧問股份有限公司 Shanmou Management Consultant Co., Ltd.</p>
+                    <p>All Rights Reserved. 網頁設計：優雅白色科技風 (Clean Futurism)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ----------------------------------------------------
+        // 1. 打字機特效 (Typewriter Effect)
+        // ----------------------------------------------------
+        const typewriterText = "重塑管理標準，以 AI 賦能企業無限可能";
+        const targetElement = document.getElementById('typewriterText');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < typewriterText.length) {
+                targetElement.textContent += typewriterText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 110); // 打字速度
+            }
+        }
+
+        // 頁面載入完成後啟動打字機
+        window.addEventListener('load', () => {
+            typeWriter();
+            initCanvas();
+        });
+
+        // ----------------------------------------------------
+        // 2. HTML5 Canvas 數據粒子背景動畫
+        // ----------------------------------------------------
+        function initCanvas() {
+            const canvas = document.getElementById('heroCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            let width = canvas.width = canvas.parentElement.clientWidth;
+            let height = canvas.height = canvas.parentElement.clientHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = canvas.parentElement.clientWidth;
+                height = canvas.height = canvas.parentElement.clientHeight;
+            });
+
+            // 粒子陣列
+            const particles = [];
+            const particleCount = Math.min(Math.floor(width / 25), 45); // 依螢幕寬度調配數量
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    radius: Math.random() * 2 + 1,
+                    color: Math.random() > 0.5 ? 'rgba(37, 99, 235, ' : 'rgba(124, 58, 237, ',
+                    alpha: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, width, height);
+
+                // 更新與繪製粒子
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // 邊界反彈
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+
+                    // 連線網絡 (Data Flow Lines)
+                    for (let j = i + 1; j < particles.length; j++) {
+                        let p2 = particles[j];
+                        let dx = p.x - p2.x;
+                        let dy = p.y - p2.y;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(37, 99, 235, ${0.15 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateCanvas);
+            }
+
+            animateCanvas();
+        }
+
+        // ----------------------------------------------------
+        // 3. RWD 手機版漢堡選單切換
+        // ----------------------------------------------------
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ----------------------------------------------------
+        // 4. Header 滾動陰影變化
+        // ----------------------------------------------------
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
